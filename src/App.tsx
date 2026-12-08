@@ -1,4 +1,3 @@
-import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Login from './Pages/Auth/LoginPage'
 import Register from './Pages/Auth/RegisterPage'
