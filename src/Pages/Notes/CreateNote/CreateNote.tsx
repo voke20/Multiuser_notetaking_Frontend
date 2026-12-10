@@ -5,4 +5,4 @@ const CreateNote: React.FC = () => {
   return <NoteEditor mode="create" />;
 };
 
-export default CreateNote;
+export default CreateNote; 

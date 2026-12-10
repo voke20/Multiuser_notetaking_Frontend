@@ -173,3 +173,49 @@
     color: white;
 }
 
+.share-type-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.share-type-badge.email {
+  background: #e8f4fd;
+  color: #2196f3;
+}
+
+.share-type-badge.google_drive {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.share-type-badge.onedrive {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.history-filter {
+  margin-bottom: 16px;
+}
+
+.history-filter select {
+  padding: 8px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.destination-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.destination-cell a {
+  color: #6b3fa0;
+  text-decoration: none;
+}

@@ -14,28 +14,36 @@ const MyNotes: React.FC = () => {
   const [error, setError] = useState('');
   const [sortBy, setsortBy] = useState('Date Modified');
   const [activeFilter, setActiveFilter] = useState('All');
+  const [currentPage, setCurrentPage] =  useState(1);
+  const [totalPages, setTotalPages] =  useState(1);
+  const [totalCount, setTotalCount] =  useState(0);
 
   const filters = ['All', ...categories.map(cat => cat.name)];
-
-  useEffect(() => {
-    fetchNotes();
-  }, []);
 
   const fetchNotes = async () => {
     try {
       setLoading(true);
-      const [notesData, categoriesData ] = await Promise.all([
-        GetNotes(),
-        GetCategories(),
-      ]);
-      setNotes(notesData);
+      const categoriesData = await GetCategories();
       setCategories(categoriesData);
-    } catch (err: any) {
+      const selectedCategoryId = activeFilter === 'All'
+      ? undefined
+      : categories.find(cat => cat.name === activeFilter)?.id;
+
+      const notesData = await GetNotes (currentPage, selectedCategoryId)
+      setNotes(notesData.results);
+      setTotalPages(notesData.total_pages);
+      setTotalCount(notesData.count)
+      setCategories(categoriesData);
+    } catch (err: any) { 
       setError (err.message || 'Failed to fetch notes')
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchNotes();
+  }, [currentPage, activeFilter, sortBy]);
 
   const handleEdit = (id: number) => {
   navigate(`/notes/edit/${id}`)
@@ -50,14 +58,7 @@ const MyNotes: React.FC = () => {
     }
   };
 
-  const filteredNotes = activeFilter === 'All' 
-  ? notes 
-  : notes.filter(note => {
-    const category = categories.find(cat => cat.id === note.category)
-    return category?.name === activeFilter;
-  });
-
-  const sortedNotes = [...filteredNotes].sort((a, b) => {
+  const sortedNotes = [...notes].sort((a, b) => {
     if (sortBy === 'Date Modified') {
       return new Date(b.update_at).getTime() - new Date(a.update_at).getTime();
     }
@@ -118,7 +119,7 @@ const MyNotes: React.FC = () => {
           <span className="notes-count">Showing {sortedNotes.length} notes</span>
         </div>
         
-        {filteredNotes.length === 0 ? (
+        {sortedNotes.length === 0 ? (
           <div className="empty-state">
             <p>No notes found. Create your first note!</p>
             <button className="btn-primary" onClick={() => navigate('/notes/create')}>
@@ -132,7 +133,7 @@ const MyNotes: React.FC = () => {
               <div key={note.id} className="note-card" onClick={() => navigate(`/notes/${note.id}`)}>
                 <div className="note-card-header">
                   <span className={`note-tag`}>
-                    {note.category}
+                    {categories.find(cat => cat.id===note.category)?.name || ''}
                   </span> 
                   {note.is_pinned && <span className="lock-icon">🖈</span>}
                 </div>
@@ -158,11 +159,32 @@ const MyNotes: React.FC = () => {
           </div>
         )}
         <div className="pagination">
-          <p>Showing Notes</p>
+          <p>Showing {notes.length} or {totalCount} notes</p>
           <div className="page-buttons">
-            <button className='next-page'>{'<'}</button>
-            <button className="active">1</button>
-            <button className='next-page'>{'>'}</button>
+            <button 
+              className='next-page'
+              onClick={() => setCurrentPage(currentPage -1)}
+              disabled={currentPage ===1}>
+                {'<'}
+            </button>
+
+            {Array.from({ length: totalPages}, (_, i) => i + 1).map(page => (
+              <button 
+                key={page}
+                className={currentPage === page ? 'active' : ''}
+                onClick={() => setCurrentPage(page)}
+              >
+                {page}
+              </button>
+            ))}
+
+            <button 
+              className='next-page'
+              onClick={() => setCurrentPage(currentPage +1)}
+              disabled={currentPage === totalPages}
+            >
+                {'>'}
+            </button>
           </div>
         </div>
          

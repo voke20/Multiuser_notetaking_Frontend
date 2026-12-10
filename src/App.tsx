@@ -1,4 +1,3 @@
-import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Login from './Pages/Auth/LoginPage'
 import Register from './Pages/Auth/RegisterPage'
@@ -8,10 +7,11 @@ import MyNotes from './Pages/Notes/MyNote/MyNotes'
 import CreateNote from './Pages/Notes/CreateNote/CreateNote'
 import EditNote from './Pages/Notes/EditNote/EditNote'
 import SharedNotes from './Pages/Notes/SharedNotes/SharedNotes'
-import Settings from './Pages/Settings/Settings'
+import Files from './Pages/FilesUpload/FilesUpload'
 import SendEmail from './Pages/SendEmail/SendEmail'
 import ViewNote from './Pages/Notes/ViewNotes/ViewNote'
 import Statistics from './Pages/Statictics/Statictics'
+import PinnedNotes from './Pages/Notes/PinnedNotes/PinnedNotes'
 
 function App() {
   return (
@@ -40,9 +40,9 @@ function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/settings" element={
+        <Route path="/files" element={
           <ProtectedRoute>
-            <Settings />
+            <Files />
           </ProtectedRoute>
         } />
 
@@ -79,6 +79,12 @@ function App() {
         <Route path="/notes/statistics" element={
           <ProtectedRoute>
             <Statistics />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/notes/pinned" element={
+          <ProtectedRoute>
+            <PinnedNotes />
           </ProtectedRoute>
         } />
       </Routes>

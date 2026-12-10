@@ -4,7 +4,6 @@
   gap: 24px;
 }
 
-/* Header */
 .stats-header {
   display: flex;
   justify-content: space-between;
@@ -18,11 +17,13 @@
   font-weight: 700;
   color: #1a1a2e;
   margin-bottom: 4px;
+  text-align: left;
 }
 
 .stats-header p {
   color: #666;
   font-size: 0.9rem;
+  text-align: left;
 }
 
 .filter-tabs {
@@ -48,10 +49,9 @@
   border-color: #6b3fa0;
 }
 
-/* Stats Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -90,10 +90,9 @@
   color: #6b3fa0;
 }
 
-/* Bottom Section */
 .stats-bottom {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
@@ -166,12 +165,28 @@
   margin-top: 8px;
 }
 
-/* Categories */
 .categories-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-height: 250px;  
+  overflow-y: auto;   
+  padding-right: 8px; 
 }
+
+.categories-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.categories-list::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.categories-list::-webkit-scrollbar-thumb {
+  background: #6b3fa0;
+  border-radius: 4px;
+} 
 
 .category-item {
   display: flex;
@@ -210,7 +225,6 @@
   transition: width 0.3s;
 }
 
-/* Activity */
 .activity-list {
   display: flex;
   flex-direction: column;

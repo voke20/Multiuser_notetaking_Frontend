@@ -24,39 +24,6 @@
   text-align: left;
 }
 
-.note-preview-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 16px;
-  width: 100%;
-  max-width: 800px;
-  background: white;
-  border-radius: 12px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.note-preview-icon {
-  font-size: 2rem;
-  background: #f5f0ff;
-  padding: 12px;
-  border-radius: 8px;
-}
-
-.note-preview-card h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1a1a2e;
-  margin-bottom: 4px;
-}
-
-.note-preview-card p {
-  font-size: 0.8rem;
-  color: #999;
-}
-
 .send-email-form {
   background: white;
   border-radius: 12px;
@@ -83,7 +50,8 @@
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
   padding: 12px 16px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -172,3 +140,12 @@
   font-size: 0.95rem;
   color: #666;
 }
+
+.success-message {
+  color: green;
+  font-size: 0.85rem;
+  padding: 10px;
+  background: #e8f5e9;
+  border-radius: 6px;
+  border-left: 3px solid green;
+} 

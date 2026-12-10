@@ -1,0 +1,39 @@
+.star-rating {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.rate-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+}
+
+.star {
+  font-size: 2rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star.active {
+  color: #f5a623;
+}
+
+.rating-text {
+  font-size: 0.85rem;
+  color: #6b3fa0;
+  margin-top: 8px;
+}
+
+.rating-disabled {
+  font-size: 0.85rem;
+  color: #999;
+  font-style: italic;
+}

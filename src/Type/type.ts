@@ -36,3 +36,12 @@ export interface NoteData {
   created_at: string;
   update_at: string;
 }
+
+export interface PaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  total_pages: number;
+  current_page: number;
+  results: T[];
+}

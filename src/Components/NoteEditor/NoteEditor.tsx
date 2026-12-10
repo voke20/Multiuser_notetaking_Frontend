@@ -32,21 +32,23 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ mode, noteId }) => {
         },
     });
 
-    useEffect(() => {
-        fetchCategories();
-        if (mode === 'edit' && noteId) {
-            fetchNote();
-        }
-    }, [mode, noteId, editor]);
+    
 
     const fetchCategories = async () => {
     try {
         const data = await GetCategories();
         setCategories(data);
     } catch (err) {
-        console.error('Failed to fetch categories');
+        setError('Failed to fetch categories');
     }
     };
+
+    useEffect(() => {
+        fetchCategories();
+        if (mode === 'edit' && noteId) {
+            fetchNote();
+        }
+    }, [mode, noteId, editor]);
 
     const handleAddCategory = async () => {
         if (!newCategory.trim()) return;
@@ -58,8 +60,8 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ mode, noteId }) => {
             setSelectedCategory(data.id);
             setNewCategory('');
             setShowNewCategory(false);
-        } catch (err) {
-            console.error('Failed to create category');
+        } catch (err: any) {
+            setError('Failed to create category');
             console.log('Category Failed:', err)
         }
         };
@@ -192,7 +194,7 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ mode, noteId }) => {
               className={`toolbar-btn ${editor.isActive('bulletList') ? 'active' : ''}`}
               onClick={() => editor.chain().focus().toggleBulletList().run()}
             >
-              ≡
+              ≡ 
             </button>
             <button
               className={`toolbar-btn ${editor.isActive('orderedList') ? 'active' : ''}`}
