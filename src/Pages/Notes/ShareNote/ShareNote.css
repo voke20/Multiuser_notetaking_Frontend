@@ -23,6 +23,30 @@
   gap: 24px;
 }
 
+@media (max-width: 600px) {
+  .modal-container {
+    width: calc(100% - 24px);
+    max-width: 480px;
+    padding: 20px 16px;
+    gap: 18px;
+    border-radius: 12px;
+  }
+
+  .search-row,
+  .modal-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .search-input {
+    min-width: 0;
+  }
+
+  .modal-actions {
+    margin-left: auto;
+  }
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;

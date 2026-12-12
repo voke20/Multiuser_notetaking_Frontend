@@ -6,7 +6,8 @@
 
 .auth-container{
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     width: 100%;
 }
 
@@ -52,5 +53,43 @@
   justify-content: center;
   padding: 60px;
   background: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .auth-container {
+        flex-direction: column;
+        min-height: 100svh;
+    }
+
+    .auth-left {
+        width: 100%;
+        padding: 18px 24px;
+    }
+
+    .auth-logo {
+        margin-bottom: 0;
+    }
+
+    .auth-left h1,
+    .auth-left p {
+        display: none;
+    }
+
+    .auth-right {
+        width: 100%;
+        flex: 1;
+        justify-content: flex-start;
+        padding: 36px 24px 44px;
+    }
+}
+
+@media (max-width: 380px) {
+    .auth-left {
+        padding: 16px 20px;
+    }
+
+    .auth-right {
+        padding: 28px 20px 36px;
+    }
 }
 
