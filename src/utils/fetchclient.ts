@@ -2,7 +2,9 @@ import useAuthStore from "../store/authstore";
 
 
 const BASE_URL = 'https://notetaking-omega.vercel.app';
-const fetchclient = async (endpoint: string, options: RequestInit = {}) => {
+type FetchOptions = RequestInit & { skipAuth?: boolean };
+
+const fetchclient = async (endpoint: string, options: FetchOptions = {}) => {
     const { accessToken } = useAuthStore.getState();
     console.log("Accedd Token:", accessToken);
 
