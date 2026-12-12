@@ -1,7 +1,11 @@
 import fetchclient from "../utils/fetchclient";
 
-export const GetNotes = async() => {
-    return await fetchclient(`/api/notes/`, {method: 'GET'});
+export const GetNotes = async () => {
+    const data = await fetchclient('/api/notes/', {
+        method: 'GET',
+    });
+
+    return data.results;
 };
 
 export const GetNoteById = async(id: number) => {
