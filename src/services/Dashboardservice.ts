@@ -1,11 +1,13 @@
 import fetchclient from '../utils/fetchclient';
 
 export const GetDashboardStats = async (filter: string= 'This Month') => {
-  const [notes, sharedNotes, categories] = await Promise.all([
+  const [notesResponse, sharedNotes, categories] = await Promise.all([
     fetchclient('/api/notes/', { method: 'GET' }),
     fetchclient('/api/notes/shared/', { method: 'GET' }),
     fetchclient('/api/notes/categories/', { method: 'GET' }),
   ]);
+
+  const notes = notesResponse.results;
 
   const now = new Date();
   const filteredNotes = notes.filter((note: any) => {
@@ -31,9 +33,9 @@ export const GetDashboardStats = async (filter: string= 'This Month') => {
   });
 
   return {
-    totalNotes: notes.length,
-    sharedNotes: sharedNotes.length,
-    totalCategories: categories.length,
+    totalNotes: notesResponse.count,
+    sharedNotes: Array.isArray(sharedNotes) ? sharedNotes.length : sharedNotes.count,
+    totalCategories: Array.isArray(categories) ? categories.length : categories.count,
     weeklyNotes: weeklyData
   };
 };
