@@ -12,10 +12,7 @@ const PinnedNotes: React.FC = () => {
     const [error, setError] = useState('')
 
     useEffect(() => {
-        fetchPinnedNotes();
-    }, []);
-
-    const fetchPinnedNotes = async () => {
+        const fetchPinnedNotes = async () => {
         try {
             setLoading(true);
             const data = await GetPinnedNotes();
@@ -25,7 +22,10 @@ const PinnedNotes: React.FC = () => {
         } finally {
             setLoading (false);
         }
-    }
+        };
+
+        void fetchPinnedNotes();
+    }, []);
 
     const handleDelete = async (id: number) => {
         try {

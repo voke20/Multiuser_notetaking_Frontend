@@ -18,25 +18,25 @@ const Dashboard: React.FC = () => {
 
 
     useEffect(() => {
-        fetchDashboardData();
-    }, []);
+        const fetchDashboardData = async () => {
+            try {
+                setLoading(true);
+                const [stats, noteResponse] = await Promise.all([
+                    GetDashboardStats(),
+                    GetNotes(),
+                ]);
+                setTotalNotes(stats.totalNotes);
+                setSharedCount(stats.sharedNotes);
+                setRecentNotes((noteResponse.results || []).slice(0, 3));
+            } catch (err: any) {
+                setError(err.message || 'Failed to load dashboard');
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    const fetchDashboardData= async() => {
-        try {
-            setLoading(true);
-            const [stats, noteResponse] = await Promise.all([
-            GetDashboardStats(),
-            GetNotes(),
-        ]);
-        setTotalNotes(stats.totalNotes);
-        setSharedCount(stats.sharedNotes);
-        setRecentNotes(noteResponse.results.slice(0, 3)); // show only 3 recent notes
-        } catch (err: any) {
-        setError(err.message || 'Failed to load dashboard');
-        } finally {
-        setLoading(false);
-        }
-    }; 
+        void fetchDashboardData();
+    }, []);
     
 
     const formatDate = (dateString: string) => {

@@ -22,10 +22,7 @@ const ViewNote: React.FC = () => {
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
-    fetchNote();
-  }, [id]);
-
-  const fetchNote = async () => {
+    const fetchNote = async () => {
     try {
       setLoading(true);
       // First try to get owned note
@@ -49,6 +46,9 @@ const ViewNote: React.FC = () => {
       setLoading(false);
     }
   };
+
+    void fetchNote();
+  }, [id]);
 
   const handleDelete = async () => {
     try {
@@ -77,16 +77,6 @@ const ViewNote: React.FC = () => {
       setError(err.message || 'Failed to rate note');
     }
   }
-
-  const fetchRating = async () => {
-    try {
-      const data = await GetNoteRatings(Number(id));
-      setAvgRating(data.average_rating);
-      setTotalRatings(data.total_ratings);
-    } catch (err) {
-      console.error('Failed to fetch rating');
-    }
-  };
 
   const handleGoogleDrive = async () => {
     try {
@@ -153,7 +143,17 @@ const ViewNote: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchRating();
+    const fetchRating = async () => {
+      try {
+        const data = await GetNoteRatings(Number(id));
+        setAvgRating(data.average_rating);
+        setTotalRatings(data.total_ratings);
+      } catch {
+        console.error('Failed to fetch rating');
+      }
+    };
+
+    void fetchRating();
   }, [id]);
 
   if (loading) return <DashboardLayout><p className="loading">Loading note...</p></DashboardLayout>;
