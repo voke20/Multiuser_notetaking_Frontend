@@ -59,7 +59,8 @@ export const UploadFile = async (noteId: number, file: File, fileType: string) =
 
   const { accessToken } = useAuthStore.getState();
 
-  const response = await fetch(`http://localhost:8000/api/notes/${noteId}/uploads/`, {
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'https://notetaking-omega.vercel.app').replace(/\/$/, '');
+  const response = await fetch(`${apiBaseUrl}/api/notes/${noteId}/uploads/`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -123,7 +124,8 @@ export const GetNoteRatings = async (noteId: number) => {
 export const DownloadNote = async (id: number) => {
   const { accessToken } = useAuthStore.getState();
   
-  const response = await fetch(`http://localhost:8000/api/notes/${id}/download/`, {
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'https://notetaking-omega.vercel.app').replace(/\/$/, '');
+  const response = await fetch(`${apiBaseUrl}/api/notes/${id}/download/`, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${accessToken}`,

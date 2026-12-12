@@ -7,7 +7,11 @@ export const GetDashboardStats = async (filter: string= 'This Month') => {
     fetchclient('/api/notes/categories/', { method: 'GET' }),
   ]);
 
-  const notes = notesResponse.results || notesResponse;
+  const notes = Array.isArray(notesResponse)
+    ? notesResponse
+    : Array.isArray(notesResponse?.results)
+      ? notesResponse.results
+      : [];
 
   const now = new Date();
   const filteredNotes = notes.filter((note: any) => {

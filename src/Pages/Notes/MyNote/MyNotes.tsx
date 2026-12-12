@@ -20,29 +20,27 @@ const MyNotes: React.FC = () => {
 
   const filters = ['All', ...categories.map(cat => cat.name)];
 
-  const fetchNotes = async () => {
-    try {
-      setLoading(true);
-      const categoriesData = await GetCategories();
-      setCategories(categoriesData);
-      const selectedCategoryId = activeFilter === 'All'
-      ? undefined
-      : categories.find(cat => cat.name === activeFilter)?.id;
-
-      const notesData = await GetNotes (currentPage, selectedCategoryId)
-      setNotes(notesData.results);
-      setTotalPages(notesData.total_pages);
-      setTotalCount(notesData.count)
-      setCategories(categoriesData);
-    } catch (err: any) { 
-      setError (err.message || 'Failed to fetch notes')
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchNotes();
+    const fetchNotes = async () => {
+      try {
+        const categoriesData: Category[] = await GetCategories();
+        setCategories(categoriesData);
+        const selectedCategoryId = activeFilter === 'All'
+          ? undefined
+          : categoriesData.find(cat => cat.name === activeFilter)?.id;
+
+        const notesData = await GetNotes(currentPage, selectedCategoryId);
+        setNotes(notesData.results);
+        setTotalPages(notesData.total_pages);
+        setTotalCount(notesData.count);
+      } catch (err: any) {
+        setError(err.message || 'Failed to fetch notes');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void fetchNotes();
   }, [currentPage, activeFilter, sortBy]);
 
   const handleEdit = (id: number) => {

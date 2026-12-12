@@ -34,11 +34,11 @@ function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/" element={
+        {/* <Route path="/" element={
           <ProtectedRoute>
             <EditNote />
           </ProtectedRoute>
-        } />
+        } /> */}
 
         <Route path="/files" element={
           <ProtectedRoute>

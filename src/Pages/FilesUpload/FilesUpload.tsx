@@ -19,11 +19,8 @@ const Files: React.FC = () => {
   const [notes, setNotes] = useState<NoteData[]>([]);
 
   useEffect(() => {
-    fetchAllFiles();
-  }, []);
-
-  const fetchAllFiles = async () => {
-    try {
+    const fetchAllFiles = async () => {
+      try {
         setLoading(true);
         const notesData = await GetNotes();
         setNotes(notesData.results);  // ← store notes
@@ -34,12 +31,15 @@ const Files: React.FC = () => {
         const filesArrays = await Promise.all(filesPromises);
         const combined = filesArrays.flat();
         setAllFiles(combined);
-    } catch (err: any) {
+        } catch (err: any) {
         setError(err.message || 'Failed to fetch files');
-    } finally {
+        } finally {
         setLoading(false);
-    }
+        }
     };
+
+      void fetchAllFiles();
+      }, []);
 
   const getFileIcon = (fileType: string) => {
     if (fileType.includes('image')) return '🖼️';

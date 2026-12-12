@@ -29,20 +29,19 @@ const Statistics: React.FC = () => {
     ]
   });
 
-  const fetchstats = async () => {
-    try {
-      setLoading(true);
-      const data = await GetDashboardStats(activeFilter);
-      setStats(data);
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch stats');
-    }finally {
-      setLoading(false);
-    }
-  }; 
-
   useEffect(() => {
-    fetchstats();
+    const fetchStats = async () => {
+      try {
+        const data = await GetDashboardStats(activeFilter);
+        setStats(data);
+      } catch (err: any) {
+        setError(err.message || 'Failed to fetch stats');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void fetchStats();
   }, [activeFilter]);
 
   const filters = ['This Week', 'This Month', 'This Year', 'All Time'];
@@ -57,10 +56,7 @@ const Statistics: React.FC = () => {
   const maxCount = Math.max(...stats.weeklyNotes.map(n => n.count), 1);
 
   useEffect(() => {
-    fetchCategories();
-  }, []);
-
-  const fetchCategories = async () => {
+    const fetchCategories = async () => {
     try {
       setLoading(true);
       const data = await GetCategories();
@@ -71,6 +67,9 @@ const Statistics: React.FC = () => {
       setLoading(false);
     }
   };
+
+    void fetchCategories();
+  }, []);
 
   const handleUpdateCategory = async (id: number) => {
     try {

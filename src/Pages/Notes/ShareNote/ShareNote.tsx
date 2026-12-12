@@ -26,11 +26,8 @@ const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
   const [selectedNote, setSelectedNote] = useState<number | null>(null);
 
 
-  React.useEffect(()=>{
-      fetchNote();
-    }, [id]);
-
-  const fetchNote = async() => {
+  React.useEffect(() => {
+    const fetchNote = async () => {
       try {
         const [categoriesData, notesData] = await Promise.all([
           GetCategories(),
@@ -44,6 +41,9 @@ const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
         setError(err.message || 'Failed to load data');
       }
     };
+
+    void fetchNote();
+  }, [id]);
 
   const handleCategoryChange = async (categoryId: number | null) => {
     setSelectedCategory(categoryId);

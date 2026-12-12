@@ -1,12 +1,13 @@
 import useAuthStore from "../store/authstore";
 
 
-const BASE_URL = 'https://notetaking-omega.vercel.app';
-type FetchOptions = RequestInit & { skipAuth?: boolean };
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://notetaking-omega.vercel.app').replace(/\/$/, '');
+interface FetchOptions extends RequestInit {
+  skipAuth?: boolean;
+}
 
 const fetchclient = async (endpoint: string, options: FetchOptions = {}) => {
     const { accessToken } = useAuthStore.getState();
-    console.log("Accedd Token:", accessToken);
 
     const { skipAuth, headers: providedHeaders, body, ...rest } = options;
 
@@ -37,7 +38,13 @@ const fetchclient = async (endpoint: string, options: FetchOptions = {}) => {
       try {
         data = JSON.parse(text);
       } catch {
-        data = { detail: text };
+        const isHtml = text.trimStart().toLowerCase().startsWith('<!doctype')
+          || text.trimStart().toLowerCase().startsWith('<html');
+        data = {
+          detail: isHtml
+            ? 'The API URL returned HTML instead of JSON. Verify VITE_API_BASE_URL and your deployed backend routes.'
+            : text,
+        };
       }
     }
 

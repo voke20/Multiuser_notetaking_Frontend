@@ -45,11 +45,8 @@ const SharedNotes: React.FC = () => {
     : sharedHistory.filter(item => item.share_type === historyFilter);
 
   useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
-    try {
+    const fetchData = async () => {
+      try {
       setLoading(true);
       const [withMe, byMe] = await Promise.all([
         GetSharedWithMe(),
@@ -69,10 +66,13 @@ const SharedNotes: React.FC = () => {
       console.error("RESPONSE DATA:", err?.responseData);
       console.error("STATUS:", err?.status);
       setError(err.message || 'Failed to fetch shared notes');
-    } finally {
+      } finally {
       setLoading(false);
-    }
+      }
   };
+
+    void fetchData();
+  }, []);
 
   const handleRevoke = async (noteId: number, targetId: number) => {
     try {

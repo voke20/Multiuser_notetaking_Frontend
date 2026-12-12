@@ -34,20 +34,25 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ mode, noteId }) => {
 
     
 
-    const fetchCategories = async () => {
-    try {
-        const data = await GetCategories();
-        setCategories(data);
-    } catch (err) {
-        setError('Failed to fetch categories');
-    }
-    };
-
     useEffect(() => {
-        fetchCategories();
-        if (mode === 'edit' && noteId) {
-            fetchNote();
+      const loadEditorData = async () => {
+        try {
+          const categoriesData = await GetCategories();
+          setCategories(categoriesData);
+
+          if (mode === 'edit' && noteId) {
+            const data = await GetNoteById(noteId);
+            setTitle(data.title);
+            setSelectedCategory(data.category);
+            setContentType(data.content_type);
+            editor?.commands.setContent(data.content);
+          }
+        } catch (err: any) {
+          setError(mode === 'edit' ? 'Failed to load note' : 'Failed to fetch categories');
         }
+      };
+
+      void loadEditorData();
     }, [mode, noteId, editor]);
 
     const handleAddCategory = async () => {
@@ -65,18 +70,6 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ mode, noteId }) => {
             console.log('Category Failed:', err)
         }
         };
-
-    const fetchNote = async () => {
-    try {
-        const data = await GetNoteById(noteId!);
-        setTitle(data.title);
-        setSelectedCategory(data.category);
-        setContentType(data.content_type);
-        editor?.commands.setContent(data.content);
-    } catch (err: any) {
-        setError('Failed to load note');
-    }
-    };
 
   const readingTime = Math.ceil(wordCount / 200);
 
