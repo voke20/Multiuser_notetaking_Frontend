@@ -9,6 +9,8 @@ const Register=() => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmpassword, setConfirmPassword] = useState('')
+    const [firstName, setFirstName] = useState('')
+    const [lastName, setLastName] = useState('')
     const [loading, setLoading]= useState(false);
     const [error, setError]= useState('');
     const navigate = useNavigate();
@@ -60,7 +62,7 @@ const Register=() => {
     setError('');
     
     try {
-        await registerUser({ email, password, phone_number });
+        await registerUser({ email, password, phone_number, first_name: firstName, last_name: lastName});
         navigate('/login');
     } catch (err: any) {
         setError(err.message || 'Registration failed');
@@ -85,6 +87,24 @@ const Register=() => {
                             value={email}
                             onChange={(e)=> setEmail(e.target.value)}
                             placeholder='Enter your email' />
+                    </div>
+
+                    <div className="form-group">
+                        <label>First Name</label>
+                        <input 
+                            type="text"
+                            value={firstName}
+                            onChange={(e)=> setFirstName(e.target.value)}
+                            placeholder='Enter your first name' />
+                    </div>
+
+                    <div className="form-group">
+                        <label>Last Name</label>
+                        <input 
+                            type="text"
+                            value={lastName}
+                            onChange={(e)=> setLastName(e.target.value)}
+                            placeholder='Enter your last name' />
                     </div>
 
                     <div className="form-group">
@@ -130,22 +150,6 @@ const Register=() => {
                         {loading ? 'Registering...': 'Register'}  
                     </button>
                 </form>
-
-                {/* <div className="divider">
-                    <span>Create Account Using</span>
-                </div>
-
-                <div className="social-buttons">
-                    <button className="btn-social">
-                        <img src="https://www.google.com/favicon.ico" alt="Google" />
-                        Google
-                    </button>
-
-                    <button className="btn-social">
-                        <img src="" alt="" />
-                        🍎 Apple
-                    </button>
-                </div> */}
 
                 <p className="auth-switch">
                     Already have an account? 

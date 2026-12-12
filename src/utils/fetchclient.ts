@@ -4,28 +4,53 @@ import useAuthStore from "../store/authstore";
 const BASE_URL = 'https://notetaking-omega.vercel.app';
 const fetchclient = async (endpoint: string, options: RequestInit = {}) => {
     const { accessToken } = useAuthStore.getState();
+    console.log("Accedd Token:", accessToken);
 
-    // const headers: HeadersInit = {
-    //     'Content-Type': 'application/json',
-    //     ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
-    //     ...options.headers,
-    // };
+    const { skipAuth, headers: providedHeaders, body, ...rest } = options;
+
+    const headers: Record<string, string> = {
+      ...(providedHeaders as Record<string, string> || {}),
+    };
+
+    // Only set Content-Type when a body is present (avoids unnecessary CORS preflight)
+    if (body && !('Content-Type' in headers)) {
+      headers['Content-Type'] = 'application/json';
+    }
+
+    if (accessToken && !skipAuth) {
+      headers['Authorization'] = `Bearer ${accessToken}`;
+    }
+
     const response = await fetch(`${BASE_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-      ...(options.headers || {}),
-    },
+      credentials: "include",
+      ...rest,
+      body,
+      headers,
     });
 
-      // Handle empty responses (like DELETE)
     const text = await response.text();
-    const data = text ? JSON.parse(text) : {};
-    
-     
+    let data: any = {};
+
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = { detail: text };
+      }
+    }
+
+    if (response.status === 401 && !endpoint.includes('/auth/')) {
+      useAuthStore.getState().clearTokens();
+      window.location.href = '/login';
+      return;
+    }
+
     if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong');
+      const message = data.message || data.detail || data.error || data.msg || 'Something went wrong';
+      const error: Error & { responseData?: any; status?: number } = new Error(message);
+      error.responseData = data;
+      error.status = response.status;
+      throw error;
     }
 
     return data;

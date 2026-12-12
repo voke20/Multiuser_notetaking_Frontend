@@ -23,6 +23,30 @@
   gap: 24px;
 }
 
+@media (max-width: 600px) {
+  .modal-container {
+    width: calc(100% - 24px);
+    max-width: 480px;
+    padding: 20px 16px;
+    gap: 18px;
+    border-radius: 12px;
+  }
+
+  .search-row,
+  .modal-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .search-input {
+    min-width: 0;
+  }
+
+  .modal-actions {
+    margin-left: auto;
+  }
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -30,10 +54,10 @@
 }
 
 .modal-header h2 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #1a1a2e;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   text-align: left;
 }
 
@@ -47,19 +71,28 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.2em;
+  font-size: 1rem;
   color: #999;
   padding: 4px;
 }
 
+.access-list {
+  margin: 0px;
+}
+
+.add-people {
+  margin: 0;
+}
+
 .add-people label,
 .access-list label {
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #999;
   text-transform: uppercase;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 0px;
+  text-align: left;
 }
 
 .search-row {
@@ -74,7 +107,8 @@
   gap: 8px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  padding: 10px 14px;
+  padding: 5px 10px;
+  
 }
 
 .search-input input {
@@ -83,20 +117,31 @@
   flex: 1;
   font-size: 0.9rem;
   background: white;
-  color: #999;
+  color: #666;
+}
+
+.role-select {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  outline: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: white;
+  color: #666;
 }
 
 .access-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
+  padding: 5px 0;
   border-bottom: 1px solid #f0f0f0;
 }
 
 .user-avatar {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: #6b3fa0;
   color: white;
@@ -122,11 +167,19 @@
   color: #999;
 }
 
+.user-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.user-role.owner { color: #999; }
+.user-role.editor { color: #6b3fa0; }
+.user-role.viewer { color: #666; }
+
 .modal-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 8px;
   border-top: 1px solid #f0f0f0;
 }
 
@@ -145,17 +198,59 @@
 }
 
 .cancel-btn {
-  padding: 10px 20px;
+  padding: 6px 15px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   background: white;
   cursor: pointer;
   font-size: 0.9rem;
-  color: #999;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-btn {
+  padding: 10px 16px;
+  background: #6b3fa0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.found-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #f5f0ff;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.found-badge {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: green;
+}
+
+.success-message {
+  color: green;
+  font-size: 0.85rem;
+  padding: 10px;
+  background: #e8f5e9;
+  border-radius: 6px;
+  border-left: 3px solid green;
+  margin-bottom: 12px;
 }
 
 .send-btn {
-  padding: 10px 20px;
+  padding: 6px 15px;
   border: none;
   border-radius: 8px;
   background: #6b3fa0;
@@ -163,4 +258,36 @@
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom:0px ;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.form-group select {
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  background: white;
+  color: #666;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6b3fa0;
 }

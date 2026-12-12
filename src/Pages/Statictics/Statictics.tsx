@@ -18,7 +18,7 @@ const Statistics: React.FC = () => {
     totalNotes: 0,
     sharedNotes: 0,
     totalCategories: 0,
-    weeklyNotes: [
+    weeklyNotes: [ 
       { day: 'Sun', count: 1 },
       { day: 'Mon', count: 4 },
       { day: 'Tue', count: 7 },
@@ -28,8 +28,6 @@ const Statistics: React.FC = () => {
       { day: 'Sat', count: 2 },
     ]
   });
-
-  
 
   const fetchstats = async () => {
     try {
@@ -41,7 +39,7 @@ const Statistics: React.FC = () => {
     }finally {
       setLoading(false);
     }
-  };
+  }; 
 
   useEffect(() => {
     fetchstats();
@@ -50,8 +48,8 @@ const Statistics: React.FC = () => {
   const filters = ['This Week', 'This Month', 'This Year', 'All Time'];
 
   const statsCard = [
-    { icon: '📄', label: 'Total Notes', value: stats.totalNotes, change: '+12 this month' },
-    { icon: '👥', label: 'Notes Shared', value: stats.sharedNotes, change: '+3 this week' },
+    { icon: '📄', label: 'Total Notes', value: stats.totalNotes, change: '' },
+    { icon: '👥', label: 'Notes Shared', value: stats.sharedNotes, change: '' },
     { icon: '📂', label: 'Categories', value: stats.totalCategories.toString(), change: '' },
   ];
 
@@ -112,7 +110,6 @@ const Statistics: React.FC = () => {
     <DashboardLayout>
       <div className="statistics-page">
 
-        {/* Header */}
         <div className="stats-header">
           <div>
             <h1>Statistics</h1>
@@ -230,13 +227,13 @@ const Statistics: React.FC = () => {
                                 setEditingName(cat.name);
                               }}
                             >
-                              ✏️
+                              Edit
                             </button>
                             <button 
-                              className="action-btn delete" 
+                              className="action-btn deleted" 
                               onClick={() => handleDeleteCategory(cat.id)}
                             >
-                              🗑️
+                              Delete
                             </button>
                           </div>
                         </>

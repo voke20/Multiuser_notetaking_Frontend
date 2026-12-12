@@ -16,6 +16,7 @@ const Dashboard: React.FC = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+
     useEffect(() => {
         fetchDashboardData();
     }, []);
@@ -23,19 +24,20 @@ const Dashboard: React.FC = () => {
     const fetchDashboardData= async() => {
         try {
             setLoading(true);
-            const [stats, notes] = await Promise.all([
+            const [stats, noteResponse] = await Promise.all([
             GetDashboardStats(),
             GetNotes(),
         ]);
         setTotalNotes(stats.totalNotes);
         setSharedCount(stats.sharedNotes);
-        setRecentNotes(notes.slice(0, 3)); // show only 3 recent notes
+        setRecentNotes(noteResponse.results.slice(0, 3)); // show only 3 recent notes
         } catch (err: any) {
         setError(err.message || 'Failed to load dashboard');
         } finally {
         setLoading(false);
         }
-    };
+    }; 
+    
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('en-US', {
@@ -44,7 +46,7 @@ const Dashboard: React.FC = () => {
         year: 'numeric',
         });
     };
-
+ 
     const getGreeting = (): string => {
         const hour = new Date().getHours();
         if (hour < 12) return 'Good Morning';
@@ -52,12 +54,10 @@ const Dashboard: React.FC = () => {
         return 'Good Evening';
     };
 
-    const { email } = useAuthStore();
-
-    const GetUsername= (): string => {
-        if(!email) return '';
-        return email.split('@')[0];
-    };
+    const { firstName, lastName } = useAuthStore(); 
+    // console.log('Firstname:', firstName);
+    // console.log('lastname:', lastName);
+    
 
     if (loading) return <DashboardLayout><p className="loading">Loading...</p></DashboardLayout>;
     if (error) return <DashboardLayout><p className="error-message">{error}</p></DashboardLayout>;
@@ -67,7 +67,7 @@ const Dashboard: React.FC = () => {
         <DashboardLayout>
             <div className="dashboard-page">
                 <div className="greeting-section">
-                    <h1> {getGreeting()} {GetUsername()}! </h1>
+                    <h1> {getGreeting()} {firstName} {lastName}! </h1>
                     <p>Capture your thoughts, organize your world</p>
                 </div>
 

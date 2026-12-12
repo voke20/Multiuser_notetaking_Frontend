@@ -2,10 +2,13 @@ import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './Sidebar.css';
 import type { SidebarData } from '../../Type/type';
+import { logoutUser } from '../../services/authservices';
+import useAuthStore from '../../store/authstore';
 
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const {refreshToken, clearTokens}= useAuthStore(); 
 
   const navItems: SidebarData[] = [
     { icon: '☑', label: 'Dashboard', path: '/' },
@@ -15,10 +18,19 @@ const Sidebar: React.FC = () => {
     { icon: '🗠', label: 'Statistics', path: '/notes/statistics' },
   ];
 
-  const bottomItems = [
-    { icon: '⚙', label: 'Settings', path: '/settings' },
-    { icon: '', label: 'Logout', path: '/logout' },
-  ]; 
+  const handleLogout = async () => {
+    try {
+      if (refreshToken) {
+        await logoutUser(refreshToken);
+      }
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      clearTokens();
+      navigate('/login');
+    }
+  };
+
 
   return (
     <aside className="sidebar">
@@ -49,16 +61,16 @@ const Sidebar: React.FC = () => {
       </div>
 
       <div className="sidebar-bottom">
-        {bottomItems.map((item) => (
-          <div
-            key={item.path}
-            className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
-            onClick={() => navigate(item.path)}
-          >
-            <span>{item.icon}</span>
-            <span>{item.label}</span>
-          </div>
-        ))}
+        <div
+          className="nav-item"
+          onClick={() => navigate('/files')}
+        >
+          <span>Files Upload</span>
+        </div>
+
+        <div className="nav-item logout" onClick={handleLogout}>
+          <span>Logout</span>
+        </div>
       </div>
     </aside>
   );

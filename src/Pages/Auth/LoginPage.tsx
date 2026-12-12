@@ -51,7 +51,7 @@ const Login = () => {
 
         try {
             const data = await loginUser({ email, password });
-            setTokens(data.access, data.refresh, email);
+            setTokens(data.access, data.refresh, data.email, data.first_name, data.last_name);
             navigate('/');
         } catch (err: any) {
             setError(err.message || "Login Failed");

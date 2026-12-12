@@ -2,7 +2,9 @@ export interface AuthState {
     accessToken: string | null;
     refreshToken: string | null;
     email: string | null;
-    setTokens: (access: string, refresh: string, email: string) => void;
+    firstName: string | null;
+    lastName: string | null;
+    setTokens: (access: string, refresh: string, email: string, firstName: string, lastName: string) => void;
     clearTokens: () => void;
     isAuthenticated: () => boolean;
 }
@@ -16,9 +18,14 @@ export interface RegisterCredentials {
     email: string;
     password: string;
     phone_number?: string;
+    first_name?: string;
+    last_name?: string;
 }
 
 export interface AuthResponse {
     access: string;
     refresh: string;
+    email: string;
+    first_name: string;
+    last_name: string;
 }
